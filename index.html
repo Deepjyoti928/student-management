@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="studentManagementApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Management</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <h1>Student Management System</h1>
+    <nav>
+      <a href="#!/home">Home</a>
+      <a href="#!/students">Students</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Routed views are injected here -->
+    <div ng-view></div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Student Management</p>
+  </footer>
+
+  <script type="text/ng-template" id="views/home.html">
+    <div class="card">
+      <h2>{{ welcomeMessage }}</h2>
+      <p>Total students currently registered: <strong>{{ totalStudents }}</strong></p>
+      <p><a href="#!/students" class="btn">Manage Students &rarr;</a></p>
+    </div>
+  </script>
+
+  <script type="text/ng-template" id="views/student.html">
+    <div class="card">
+      <h2>Students</h2>
+
+      <table class="student-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Course</th>
+            <th>Marks</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="student in students">
+            <td ng-if="!editingStudent || editingStudent.id !== student.id">{{ student.name }}</td>
+            <td ng-if="!editingStudent || editingStudent.id !== student.id">{{ student.course }}</td>
+            <td ng-if="!editingStudent || editingStudent.id !== student.id">{{ student.marks }}</td>
+
+            <!-- Edit mode row -->
+            <td ng-if="editingStudent && editingStudent.id === student.id">
+              <input type="text" ng-model="editingStudent.name">
+            </td>
+            <td ng-if="editingStudent && editingStudent.id === student.id">
+              <input type="text" ng-model="editingStudent.course">
+            </td>
+            <td ng-if="editingStudent && editingStudent.id === student.id">
+              <input type="number" ng-model="editingStudent.marks">
+            </td>
+
+            <td>
+              <span ng-if="!editingStudent || editingStudent.id !== student.id">
+                <button ng-click="startEdit(student)">Edit</button>
+                <button ng-click="deleteStudent(student.id)">Delete</button>
+              </span>
+              <span ng-if="editingStudent && editingStudent.id === student.id">
+                <button ng-click="saveEdit()">Save</button>
+                <button ng-click="cancelEdit()">Cancel</button>
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Add New Student</h3>
+      <form ng-submit="addStudent()">
+        <input type="text" ng-model="newStudent.name" placeholder="Full name" required>
+        <input type="text" ng-model="newStudent.course" placeholder="Course" required>
+        <input type="number" ng-model="newStudent.marks" placeholder="Marks">
+        <button type="submit">Add Student</button>
+      </form>
+    </div>
+  </script>
+
+  <!-- Libraries -->
+  <script src="lib/angular.min.js"></script>
+  <script src="lib/angular-route.min.js"></script>
+
+  <!-- App -->
+  <script src="app.js"></script>
+
+  <!-- Services -->
+  <script src="services/StudentService.js"></script>
+
+  <!-- Controllers -->
+  <script src="controllers/HomeController.js"></script>
+  <script src="controllers/StudentController.js"></script>
+
+</body>
+</html>

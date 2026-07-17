@@ -1,0 +1,51 @@
+<div class="card">
+  <h2>Students</h2>
+
+  <table class="student-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Course</th>
+        <th>Marks</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr ng-repeat="student in students">
+        <td ng-if="!editingStudent || editingStudent.id !== student.id">{{ student.name }}</td>
+        <td ng-if="!editingStudent || editingStudent.id !== student.id">{{ student.course }}</td>
+        <td ng-if="!editingStudent || editingStudent.id !== student.id">{{ student.marks }}</td>
+
+        <!-- Edit mode row -->
+        <td ng-if="editingStudent && editingStudent.id === student.id">
+          <input type="text" ng-model="editingStudent.name">
+        </td>
+        <td ng-if="editingStudent && editingStudent.id === student.id">
+          <input type="text" ng-model="editingStudent.course">
+        </td>
+        <td ng-if="editingStudent && editingStudent.id === student.id">
+          <input type="number" ng-model="editingStudent.marks">
+        </td>
+
+        <td>
+          <span ng-if="!editingStudent || editingStudent.id !== student.id">
+            <button ng-click="startEdit(student)">Edit</button>
+            <button ng-click="deleteStudent(student.id)">Delete</button>
+          </span>
+          <span ng-if="editingStudent && editingStudent.id === student.id">
+            <button ng-click="saveEdit()">Save</button>
+            <button ng-click="cancelEdit()">Cancel</button>
+          </span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Add New Student</h3>
+  <form ng-submit="addStudent()">
+    <input type="text" ng-model="newStudent.name" placeholder="Full name" required>
+    <input type="text" ng-model="newStudent.course" placeholder="Course" required>
+    <input type="number" ng-model="newStudent.marks" placeholder="Marks">
+    <button type="submit">Add Student</button>
+  </form>
+</div>
